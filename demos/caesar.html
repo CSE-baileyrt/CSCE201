@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher Tutor</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --accent-color: #f72585;
+            --bg-color: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: #2b2d42;
+            padding-bottom: 50px;
+        }
+
+        .tutor-card {
+            border: none;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .card-header-custom {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .alphabet-strip {
+            font-family: 'Fira Code', monospace;
+            letter-spacing: 2px;
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .letter-box {
+            display: inline-block;
+            width: 30px;
+            text-align: center;
+            padding: 5px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .letter-box.active {
+            background-color: var(--accent-color);
+            color: white;
+            transform: scale(1.2);
+            font-weight: bold;
+        }
+
+        .letter-box.target {
+            background-color: #4cc9f0;
+            color: white;
+            transform: scale(1.2);
+            font-weight: bold;
+        }
+
+        .step-display {
+            font-family: 'Fira Code', monospace;
+            font-size: 3rem;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        .explanation-box {
+            min-height: 100px;
+            background: #fff;
+            border-left: 5px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .result-area {
+            font-family: 'Fira Code', monospace;
+            word-break: break-all;
+            background: #2b2d42;
+            color: #8d99ae;
+            padding: 1rem;
+            border-radius: 8px;
+            min-height: 100px;
+        }
+
+        .result-area .highlight {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .result-area .completed {
+            color: #4cc9f0;
+        }
+
+        .result-line {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 576px) {
+            .step-display { font-size: 2rem; }
+            .card-header-custom h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <h1 class="fw-800">Caesar Cipher Tutor</h1>
+                <p class="text-muted">Master cryptography, one letter at a time.</p>
+            </div>
+
+            <div class="card tutor-card">
+                <!-- Setup Phase -->
+                <div id="setup-section" class="card-body p-4">
+                    <h5 class="mb-3">1. Configure your Cipher</h5>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Input Text</label>
+                        <textarea id="input-text" class="form-control form-control-lg" rows="2" placeholder="Type something here...">HELLO</textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-bold">Direction</label>
+                            <select id="shift-direction" class="form-select">
+                                <option value="1">Right (Forward) →</option>
+                                <option value="-1">Left (Backward) ←</option>
+                            </select>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-bold">Shift Amount</label>
+                            <input type="number" id="shift-amount" class="form-control" value="3" min="1" max="25">
+                        </div>
+                    </div>
+
+                    <button onclick="startTutorial()" class="btn btn-primary btn-lg w-100 mt-3 py-3 fw-bold">
+                        Start Demonstration
+                    </button>
+                </div>
+
+                <!-- Tutorial Phase (Hidden by default) -->
+                <div id="tutorial-section" class="card-body p-4 d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-secondary" id="progress-badge">Step 0 of 0</span>
+                        <button onclick="resetTutorial()" class="btn btn-sm btn-outline-danger">Reset</button>
+                    </div>
+
+                    <!-- Alphabet Visualization -->
+                    <div class="alphabet-strip mb-4 text-center" id="alphabet-strip">
+                        <!-- JS will populate this -->
+                    </div>
+
+                    <!-- Main Visualizer -->
+                    <div class="text-center">
+                        <div class="text-muted small text-uppercase mb-1">Current Processing</div>
+                        <div class="step-display" id="char-display">?</div>
+                        
+                        <div class="explanation-box shadow-sm" id="explanation">
+                            Press "Next" to begin the transformation.
+                        </div>
+                    </div>
+
+                    <!-- Result Output -->
+                    <div class="mb-4">
+                        <div class="text-muted small text-uppercase mb-1">Plain Text</div>
+                        <div class="result-area" id="plain-output">
+                            <!-- JS will populate this -->
+                        </div>
+                        
+                        <div class="text-muted small text-uppercase mt-3 mb-1">Cipher Text</div>
+                        <div class="result-area" id="cipher-output">
+                            <!-- JS will populate this -->
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div id="controls">
+                        <button id="next-btn" onclick="nextStep()" class="btn btn-success btn-lg w-100 py-3 fw-bold">
+                            Next Step →
+                        </button>
+                        <button id="finish-btn" onclick="resetTutorial()" class="btn btn-primary btn-lg w-100 py-3 fw-bold d-none">
+                            Done! Start Over
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    let state = {
+        input: "",
+        direction: 1,
+        amount: 0,
+        currentIndex: 0,
+        plainResults: [],
+        cipherResults: [],
+        alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")
+    };
+
+    // Initialize alphabet strip
+    const strip = document.getElementById('alphabet-strip');
+    state.alphabet.forEach(l => {
+        const span = document.createElement('span');
+        span.className = 'letter-box';
+        span.id = `alpha-${l}`;
+        span.innerText = l;
+        strip.appendChild(span);
+    });
+
+    function startTutorial() {
+        const text = document.getElementById('input-text').value;
+        if (!text) return alert("Please enter some text!");
+
+        state.input = text.toUpperCase();
+        state.direction = parseInt(document.getElementById('shift-direction').value);
+        state.amount = parseInt(document.getElementById('shift-amount').value) % 26;
+        state.currentIndex = 0;
+        state.plainResults = [];
+        state.cipherResults = [];
+
+        // Prepare empty result placeholders
+        for(let i=0; i < state.input.length; i++) {
+            state.plainResults.push("");
+            state.cipherResults.push("");
+        }
+
+        document.getElementById('setup-section').classList.add('d-none');
+        document.getElementById('tutorial-section').classList.remove('d-none');
+        
+        updateUI();
+    }
+
+    function nextStep() {
+        if (state.currentIndex >= state.input.length) return;
+
+        const originalChar = state.input[state.currentIndex];
+        const isLetter = /[A-Z]/.test(originalChar);
+        
+        let processedChar = originalChar;
+        let explanation = "";
+
+        if (isLetter) {
+            const oldIdx = state.alphabet.indexOf(originalChar);
+            // Calculate new index with wrapping
+            let newIdx = (oldIdx + (state.direction * state.amount)) % 26;
+            if (newIdx < 0) newIdx += 26;
+            
+            processedChar = state.alphabet[newIdx];
+            
+            const dirText = state.direction === 1 ? "right" : "left";
+            explanation = `<strong>${originalChar}</strong> is at index ${oldIdx}. <br> 
+                          Moving ${state.amount} spaces ${dirText} brings us to 
+                          <strong>${processedChar}</strong> (index ${newIdx}).`;
+            
+            state.plainResults[state.currentIndex] = originalChar;
+            state.cipherResults[state.currentIndex] = processedChar;
+        } else {
+            explanation = `<strong>${originalChar}</strong> is not a letter. <br> We skip the shift and keep it as is.`;
+            state.plainResults[state.currentIndex] = originalChar;
+            state.cipherResults[state.currentIndex] = originalChar;
+        }
+
+        state.currentIndex++;
+        
+        // Update visual components
+        document.getElementById('explanation').innerHTML = explanation;
+        document.getElementById('char-display').innerText = originalChar;
+        
+        updateUI();
+
+        if (state.currentIndex === state.input.length) {
+            document.getElementById('next-btn').classList.add('d-none');
+            document.getElementById('finish-btn').classList.remove('d-none');
+            document.getElementById('char-display').innerText = "✓";
+            document.getElementById('char-display').classList.add('text-success');
+        }
+    }
+
+    function updateUI() {
+        // Update Progress
+        document.getElementById('progress-badge').innerText = `Step ${state.currentIndex} of ${state.input.length}`;
+
+        // Update Plain Text Output
+        const plainOutput = document.getElementById('plain-output');
+        plainOutput.innerHTML = "";
+        state.plainResults.forEach((char, idx) => {
+            const span = document.createElement('span');
+            if (idx < state.currentIndex) {
+                span.className = 'completed';
+                span.innerText = char;
+            } else if (idx === state.currentIndex - 1) {
+                span.className = 'highlight';
+                span.innerText = char;
+            } else {
+                span.innerText = "_";
+            }
+            plainOutput.appendChild(span);
+        });
+
+        // Update Cipher Text Output
+        const cipherOutput = document.getElementById('cipher-output');
+        cipherOutput.innerHTML = "";
+        state.cipherResults.forEach((char, idx) => {
+            const span = document.createElement('span');
+            if (idx < state.currentIndex) {
+                span.className = 'completed';
+                span.innerText = char;
+            } else if (idx === state.currentIndex - 1) {
+                span.className = 'highlight';
+                span.innerText = char;
+            } else {
+                span.innerText = "_";
+            }
+            cipherOutput.appendChild(span);
+        });
+
+        // Reset Alphabet Highlighting
+        document.querySelectorAll('.letter-box').forEach(el => {
+            el.classList.remove('active', 'target');
+        });
+
+        // Highlight current letters in alphabet strip if we just moved
+        if (state.currentIndex > 0) {
+            const lastResult = state.plainResults[state.currentIndex - 1];
+            if (lastResult && /[A-Z]/.test(lastResult)) {
+                // Highlight old
+                const oldEl = document.getElementById(`alpha-${lastResult}`);
+                if(oldEl) oldEl.classList.add('active');
+                
+                // Highlight new
+                const newEl = document.getElementById(`alpha-${state.cipherResults[state.currentIndex - 1]}`);
+                if(newEl) newEl.classList.add('target');
+            }
+        }
+    }
+
+    function resetTutorial() {
+        document.getElementById('setup-section').classList.remove('d-none');
+        document.getElementById('tutorial-section').classList.add('d-none');
+        document.getElementById('next-btn').classList.remove('d-none');
+        document.getElementById('finish-btn').classList.add('d-none');
+        document.getElementById('char-display').classList.remove('text-success');
+        document.getElementById('char-display').innerText = "?";
+        document.getElementById('explanation').innerHTML = "Press 'Start' to begin.";
+        document.getElementById('plain-output').innerHTML = "";
+        document.getElementById('cipher-output').innerHTML = "";
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
