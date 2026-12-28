@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication Factors | Learn and Practice</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17263d;background:#f2f5fa}*{box-sizing:border-box}body{margin:0}main{max-width:860px;margin:auto;padding:22px}header{background:#17345c;color:#fff;border-radius:16px;padding:28px}h1{margin:0 0 8px}h2{margin:0 0 15px}.card{background:white;border-radius:14px;padding:24px;margin-top:18px;box-shadow:0 4px 18px #132e5010}.factor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.factor{border-radius:12px;padding:16px;background:#eaf2ff}.factor:nth-child(2){background:#eaf7ee}.factor:nth-child(3){background:#fff1e3}.factor h3{margin:0 0 6px}.factor p{margin:6px 0;line-height:1.5}.tip{background:#f4f6fa;border-left:4px solid #2464b5;padding:13px 16px;border-radius:6px;line-height:1.55}.muted{color:#50627b}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.question{font-size:1.25rem;font-weight:700;line-height:1.5}.choices{display:grid;gap:11px;margin:20px 0}.choice{display:flex;align-items:center;gap:12px;border:2px solid #d7e0ed;border-radius:10px;padding:14px;cursor:pointer}.choice:has(input:checked){background:#eef5ff;border-color:#2464b5}.choice input{width:19px;height:19px;accent-color:#2464b5}button{border:0;border-radius:9px;padding:12px 18px;background:#195db7;color:white;font:inherit;font-weight:650;cursor:pointer}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible{outline:3px solid #e5a62b;outline-offset:3px}.secondary{background:#e7effb;color:#183c6d}.feedback{margin-top:16px;padding:16px;border-radius:10px;line-height:1.6}.correct{background:#e5f6ea}.incorrect{background:#fff0e7}.badge{font-weight:700;color:#17345c}.progress{height:9px;background:#e2eaf5;border-radius:99px;overflow:hidden;margin:12px 0 18px}.progress>div{height:100%;background:#2874cf;width:0;transition:width .2s}[hidden]{display:none!important}@media(max-width:650px){main{padding:12px}.card,header{padding:18px}.factor-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><h1>Authentication Factors</h1><p>Is it something you <strong>know</strong>, something you <strong>have</strong>, or something you <strong>are</strong>?</p></header>
+<section class="card" aria-labelledby="tutorial"><h2 id="tutorial">Quick tutorial: Three types of factors</h2>
+<p>An <strong>authentication factor</strong> is evidence used to verify someone's identity. The three classic categories are:</p>
+<div class="factor-grid">
+<div class="factor"><h3>🧠 Knowledge</h3><strong>Something you KNOW</strong><p>A secret you remember or can provide.</p><p><strong>Examples:</strong> password, PIN, memorized passphrase, answer to a security question.</p></div>
+<div class="factor"><h3>🔑 Possession</h3><strong>Something you HAVE</strong><p>A physical item or device you control.</p><p><strong>Examples:</strong> security key, smart card, hardware token, registered phone used for approval.</p></div>
+<div class="factor"><h3>👆 Inherence</h3><strong>Something you ARE</strong><p>A physical or behavioral characteristic of you.</p><p><strong>Examples:</strong> fingerprint, face scan, iris scan, voice biometric.</p></div>
+</div>
+<p class="tip"><strong>Common confusion:</strong> A password is <strong>knowledge</strong>, even if you wrote it on paper or stored it on your phone. The password itself is a secret, not a device. A <strong>security key</strong> is possession because you must have the key. A <strong>fingerprint</strong> is inherence because it is a characteristic of your body.</p>
+<p class="tip"><strong>Two-factor authentication:</strong> Using a password <em>and</em> a security key combines two different factor types. Using a password <em>and</em> a PIN is still two knowledge credentials, not two different factor types.</p>
+<p class="muted">For this quiz, classify the specific evidence named in each example. Real systems can combine factors, such as a phone unlocked with a fingerprint.</p>
+</section>
+<section class="card" aria-labelledby="quiz-title"><div class="row"><h2 id="quiz-title">10-question practice quiz</h2><span id="status" class="badge" aria-live="polite"></span></div>
+<p class="muted">Choose one factor type for each example. You'll get an explanation after every answer. Each new round draws 10 shuffled examples.</p>
+<div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress"><div id="progress-fill"></div></div>
+<div id="play"><p id="question" class="question"></p><form id="form"><div class="choices" id="choices"></div><button id="check" type="submit">Check answer</button> <button id="next" class="secondary" type="button" hidden>Next question</button></form><div id="feedback" class="feedback" aria-live="polite" hidden></div></div>
+<div id="finish" hidden><h3 id="result"></h3><p id="result-detail"></p><button id="restart" type="button">Try another randomized quiz</button></div>
+</section>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const types=[['knowledge','Something you KNOW (knowledge)'],['possession','Something you HAVE (possession)'],['inherence','Something you ARE (inherence)']];
+const bank=[
+['Typing your account password','knowledge','A password is a secret you know, even if it is stored in a password manager.'],
+['Entering a memorized four-digit PIN','knowledge','A PIN is information you know.'],
+['Answering a security question about your childhood','knowledge','The answer is information you know.'],
+['Typing a memorized passphrase','knowledge','A passphrase is a remembered secret.'],
+['Entering the secret combination to a digital lock','knowledge','The combination is information you know.'],
+['Providing a memorized recovery code','knowledge','In this example, the recovery code is a memorized secret.'],
+['Entering the password for your school account','knowledge','An account password is a knowledge factor, not a possession factor.'],
+['Reciting a secret word you agreed on in advance','knowledge','A shared secret word is knowledge.'],
+['Inserting a USB security key to sign in','possession','You must physically possess the security key.'],
+['Tapping a smart card on a reader','possession','A smart card is an item you have.'],
+['Using a hardware token that generates sign-in codes','possession','The hardware token is a device you possess.'],
+['Approving a sign-in request on your registered phone','possession','This example verifies control of the registered phone.'],
+['Presenting a physical access badge','possession','The badge is a physical item you possess.'],
+['Using a registered authenticator device to confirm login','possession','The registered authenticator device is something you have.'],
+['Connecting a company-issued cryptographic token','possession','The token is a physical object in your possession.'],
+['Scanning a fingerprint to unlock an account','inherence','A fingerprint is a physical characteristic of you.'],
+['Using facial recognition to verify your identity','inherence','Facial features are biometric characteristics.'],
+['Scanning the pattern of your iris','inherence','An iris pattern is a characteristic of your eye.'],
+['Verifying your identity with a voice biometric','inherence','A voice biometric measures characteristics of your voice, not the words you know.'],
+['Scanning your palm vein pattern','inherence','A palm vein pattern is a biometric characteristic.'],
+['Using a hand geometry scanner','inherence','Hand geometry measures a physical characteristic.'],
+['Verifying your identity with a gait biometric','inherence','A gait biometric measures how you walk, a behavioral characteristic.'],
+['Matching your face with a camera-based biometric scanner','inherence','A face biometric is based on your physical features.']
+];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let round=[],index=0,score=0,locked=false;
+function start(){const groups=types.map(([type])=>shuffle(bank.filter(x=>x[1]===type).slice()));round=shuffle([...groups[0].slice(0,3),...groups[1].slice(0,3),...groups[2].slice(0,4)]);index=0;score=0;$('finish').hidden=true;$('play').hidden=false;show()}
+function show(){locked=false;const q=round[index];$('status').textContent=`Question ${index+1} of 10 · Score ${score}`;$('progress').setAttribute('aria-valuenow',index);$('progress-fill').style.width=`${index*10}%`;$('question').textContent=`What factor is this? ${q[0]}`;$('choices').replaceChildren();shuffle(types.slice()).forEach(([value,label])=>{const row=document.createElement('label');row.className='choice';const radio=document.createElement('input');radio.type='radio';radio.name='factor';radio.value=value;radio.required=true;const text=document.createElement('span');text.textContent=label;row.append(radio,text);$('choices').append(row)});$('feedback').hidden=true;$('check').hidden=false;$('next').hidden=true;$('next').textContent=index===9?'See results':'Next question'}
+$('form').addEventListener('submit',e=>{e.preventDefault();if(locked)return;const selected=$('form').querySelector('input[name="factor"]:checked');if(!selected)return;locked=true;const q=round[index],ok=selected.value===q[1];if(ok)score++;$('choices').querySelectorAll('input').forEach(input=>{input.disabled=true;if(input.value===q[1])input.closest('label').style.borderColor='#25834d';else if(input.checked)input.closest('label').style.borderColor='#c05c35'});$('feedback').hidden=false;$('feedback').className='feedback '+(ok?'correct':'incorrect');$('feedback').textContent=(ok?'Correct! ':'Not quite. Correct answer: '+types.find(x=>x[0]===q[1])[1]+'. ')+q[2];$('status').textContent=`Question ${index+1} of 10 · Score ${score}`;$('check').hidden=true;$('next').hidden=false});
+$('next').addEventListener('click',()=>{if(!locked)return;if(++index===10){$('play').hidden=true;$('finish').hidden=false;$('progress').setAttribute('aria-valuenow','10');$('progress-fill').style.width='100%';$('status').textContent=`Final score: ${score}/10`;$('result').textContent=`You scored ${score} out of 10 (${score*10}%).`;$('result-detail').textContent=score===10?'Excellent! You distinguished all three factor types.':'Review the examples above and try another randomized round.'}else show()});
+$('restart').addEventListener('click',start);start();
+})();
+</script>
+</body>
+</html>
